@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm lint)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm test)",
+      "Bash(pnpm exec tsc --noEmit)",
+      "Bash(pnpm format:check)",
+      "mcp__claude_ai_Supabase__search_docs",
+      "mcp__Claude_Browser__read_console_messages",
+      "mcp__claude_ai_Expo__search_documentation",
+      "mcp__claude_ai_Vercel__list_projects",
+      "mcp__claude_ai_Expo__read_documentation",
+      "mcp__claude_ai_Supabase__list_projects",
+      "mcp__Claude_Browser__find"
+    ]
+  }
+}
