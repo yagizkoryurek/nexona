@@ -1,6 +1,6 @@
 export const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"] as const;
 
-export const MAX_RESUME_SIZE_BYTES = 10 * 1024 * 1024;
+export const MAX_RESUME_SIZE_BYTES = 4 * 1024 * 1024;
 
 export function formatFileSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;

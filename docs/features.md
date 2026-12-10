@@ -165,7 +165,9 @@ lives at `/dashboard`; each tool gets its own route beneath it.
 **Resume Analyzer** — drag-and-drop or click-to-browse upload, client and
 server validation, text extraction, Gemini analysis, persistence, results UI.
 Supported formats: **PDF** and **DOCX** (`.doc` is not — see Known
-Limitations). Max upload 10 MB (`MAX_RESUME_SIZE_BYTES`).
+Limitations). Max upload 4 MB (`MAX_RESUME_SIZE_BYTES`) — Vercel caps request
+bodies at about 4.5 MB, and `next.config.ts` raises the Server Action limit
+(1 MB by default) to match.
 
 **Analysis output** — Overall Score (0–100), ATS Score (0–100), a one-sentence
 summary, and lists of Strengths, Weaknesses, and Suggestions.

@@ -105,6 +105,15 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    /*
+     * Server Actions accept 1 MB by default, below the resume upload limit
+     * (`MAX_RESUME_SIZE_BYTES`, 4 MB). 4.5 MB leaves room for the multipart
+     * overhead and matches Vercel's own cap on a request body.
+     */
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
+
   async headers() {
     return [
       {

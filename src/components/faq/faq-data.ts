@@ -40,7 +40,7 @@ export const faqs: FaqEntry[] = [
     id: "file-formats",
     question: "Which file formats are supported?",
     answer:
-      "PDF and DOCX, up to 10 MB. Legacy .doc files are not supported yet — re-save as .docx or PDF. A scanned résumé with no text layer cannot be read either, since there is nothing to extract.",
+      "PDF and DOCX, up to 4 MB. Legacy .doc files are not supported yet — re-save as .docx or PDF. A scanned résumé with no text layer cannot be read either, since there is nothing to extract.",
   },
   {
     id: "audience",

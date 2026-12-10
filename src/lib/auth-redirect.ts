@@ -21,13 +21,19 @@ export const OAUTH_PROVIDER_PARAM = "provider";
  * to another origin. Only same-origin absolute paths are allowed —
  * `//evil.example` counts as an origin, not a path, so a second leading slash
  * (or a backslash, which some browsers normalise to one) is rejected too.
+ * Control characters are rejected because URL parsers strip tabs and newlines,
+ * which turns `/<tab>/evil.example` into `//evil.example`.
  */
 export function safeRedirectPath(next: string | null | undefined) {
   if (!next || !next.startsWith("/")) {
     return DEFAULT_AUTHENTICATED_PATH;
   }
 
-  if (next.startsWith("//") || next.startsWith("/\\")) {
+  if (
+    next.startsWith("//") ||
+    next.startsWith("/\\") ||
+    /[\u0000-\u001f\u007f]/.test(next)
+  ) {
     return DEFAULT_AUTHENTICATED_PATH;
   }
 

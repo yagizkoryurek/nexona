@@ -11,7 +11,7 @@ export const MIN_EXTRACTED_CHARACTERS = 100;
  * This exists because the AI rate limiter bounds how *many* generations a user
  * may run (15 per 10 minutes, 100 per day — see lib/ai/rate-limit.ts) but says
  * nothing about how *large* each one is. Without a ceiling here, one text-dense
- * upload inside the 10 MB file cap could extract to millions of characters and
+ * upload inside the file size cap could extract to millions of characters and
  * be replayed against all six tools, so the per-call cost is unbounded even
  * though the per-call count is not. Note the asymmetry this closes:
  * `coverLetterInputSchema` already caps a pasted job description at 10,000

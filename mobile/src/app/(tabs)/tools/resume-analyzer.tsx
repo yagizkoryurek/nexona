@@ -49,7 +49,7 @@ export default function ResumeAnalyzerScreen() {
         copyToCacheDirectory: true,
         multiple: false,
         // The file is uploaded as multipart, never as a base64 string. Leaving
-        // this on would encode up to 10MB into memory on web for nothing.
+        // this on would encode the whole file into memory on web for nothing.
         base64: false,
       });
     } catch {
